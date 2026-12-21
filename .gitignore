@@ -1,0 +1,15 @@
+node_modules/
+.env*
+*.pem
+*.key
+*.p12
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tmp
+*.log
+*.cjs
+guide.mjs
+.DS_Store
+Thumbs.db
