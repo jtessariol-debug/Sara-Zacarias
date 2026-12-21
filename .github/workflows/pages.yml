@@ -29,6 +29,9 @@ jobs:
         run: test -s site/index.html && test -s site/sara.webp
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: site-${{ github.run_attempt }}
           path: ./site
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: site-${{ github.run_attempt }}
