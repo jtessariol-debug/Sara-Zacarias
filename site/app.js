@@ -12,7 +12,7 @@ if(retrato){
  photo.alt='Retrato de Sara Zacarías'
 }
 const footer=document.querySelector('footer div')
-footer.append(document.querySelector('.firma').cloneNode(true))
+footer.prepend(document.querySelector('.firma').cloneNode(true))
 function link(parent,label,url){
  const a=document.createElement('a')
  a.href=url
@@ -29,7 +29,13 @@ for(const p of proyectos){
  const img=new Image()
  img.src=p.foto
  img.alt=''
- link(section,p.nombre,p.enlace).prepend(img)
+ const card=document.createElement('article')
+ const title=document.createElement('h3')
+ title.textContent=p.nombre
+ card.append(img,title)
+ link(card,'Quiero conocer los detalles',p.enlace).className='btn'
+ section.querySelector('.fichas').append(card)
+ document.querySelector('.actions .alt').href='#proyectos'
  section.hidden=false
 }
 
@@ -42,10 +48,8 @@ for(const field of fields){
  field.after(error)
 }
 function toggle(){
- for(const field of [form.elements.zona,form.elements.presupuesto]){
-  const goal=form.elements.objetivo.value
-  field.disabled=field.parentElement.hidden=goal==='Formación'||(goal==='Vender'&&field.name==='presupuesto')
- }
+ const budget=form.elements.presupuesto
+ budget.disabled=budget.parentElement.hidden=form.elements.objetivo.value==='Vender'
  form.querySelector('.selection').hidden=form.elements.zona.disabled||!form.elements.zona.value.trim()
 }
 form.elements.objetivo.addEventListener('change',toggle)
@@ -54,9 +58,9 @@ const statusBox=form.querySelector('strong')
 function validate(field){
  let error=''
  const value=field.value.trim()
- if(field.required&&!value)error='Complete este campo.'
- else if(field.type==='email'&&!field.validity.valid)error='Revise su correo electrónico.'
- else if(field.type==='tel'&&!/^\+[1-9]\d{7,14}$/.test(value.replace(/[ ()-]/g,'')))error='Use +, código de país y número (8 a 15 dígitos).'
+ if(field.required&&!value)error='Completa este campo.'
+ else if(field.type==='email'&&!field.validity.valid)error='Revisa tu correo electrónico.'
+ else if(field.type==='tel'&&!/^\+[1-9]\d{7,14}$/.test(value.replace(/[ ()-]/g,'')))error='Usa +, código de país y número (8 a 15 dígitos).'
  document.getElementById(field.name+'-error').textContent=error
  field.setAttribute('aria-invalid',String(!!error))
  return !error
@@ -66,7 +70,7 @@ form.addEventListener('input',e=>{
  if(e.target.getAttribute('aria-invalid')==='true')validate(e.target)
 })
 function chatUrl(number){
- const labels={nombre:'Nombre',telefono:'WhatsApp',correo:'Correo',pais:'País',objetivo:'Objetivo',zona:'Zona',presupuesto:'Presupuesto',descripcion:'Descripción'}
+ const labels={nombre:'Nombre',telefono:'WhatsApp',correo:'Correo',objetivo:'Objetivo',zona:'Zona',presupuesto:'Presupuesto',descripcion:'Descripción'}
  const lines=['Hola, Sara. Quisiera solicitar una consulta.','']
  Object.entries(labels).forEach(([name,label])=>{
   const field=form.elements[name]
@@ -79,7 +83,7 @@ form.addEventListener('submit',event=>{
  const invalid=fields.filter(field=>!field.disabled&&!validate(field))
  if(invalid.length)return invalid[0].focus()
  if(!/^[1-9]\d{7,14}$/.test(whatsapp)){
-  statusBox.textContent='Modo vista previa. Falta configurar el número de WhatsApp. No se han enviado sus datos.'
+  statusBox.textContent='Modo vista previa. Falta configurar el número de WhatsApp. No se envió ninguna consulta.'
   return
  }
  window.location.assign(chatUrl(whatsapp))
@@ -88,12 +92,7 @@ form.querySelector('button').disabled=false
 
 
 
-const areas = new Map([
- ['Las Terrenas','Le ayudo a comparar proyectos en plano y propiedades turísticas según cómo quiera disfrutar de Las Terrenas. Revisamos los accesos a la playa y la distancia a los servicios que usa a diario.'],
- ['Samaná','Le oriento al elegir entre proyectos en plano y propiedades turísticas en Samaná. Contrastamos los plazos de entrega y las etapas de pago con su calendario de inversión.'],
- ['Punta Cana','Le asesoro en la elección de proyectos en plano y propiedades turísticas en Punta Cana. Comparamos lo que incluye cada propuesta y los gastos de mantenimiento previstos.'],
- ['Santo Domingo','Le acompaño en la compra o venta de una vivienda en Santo Domingo. Si compra, comparamos sectores y recorridos cotidianos y, si vende, revisamos las ofertas y las condiciones de cierre.']
-])
+const areas = new Set(['Las Terrenas','Samaná','Punta Cana','Santo Domingo'])
 const zone = form.elements.zona
 const choices = document.querySelector('.opciones')
 const panel = document.querySelector('#detalle')
@@ -107,7 +106,6 @@ function explore(name){
  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.textContent===name)))
  panel.querySelector('.indice').textContent='0'+(Array.from(areas.keys()).indexOf(name)+1)+' / 04'
  panel.querySelector('h3').textContent=name
- panel.querySelector('p').textContent=areas.get(name)
  consult.textContent='Consultar sobre '+name
  if(animate)panel.firstElementChild.animate([{opacity:.55},{opacity:1}],{duration:200,easing:'ease-out'})
 }
@@ -149,4 +147,3 @@ consult.addEventListener('click',()=>{
 })
 explore('Las Terrenas')
 reflectZone()
-
