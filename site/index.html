@@ -1,0 +1,62 @@
+﻿<!doctype html>
+<html lang="es-DO"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sara Zacarías | Asesoría inmobiliaria en República Dominicana</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script><script defer src="app.js"></script>
+<body id="inicio">
+<header><div class="wrap row">
+<a class="firma" href="#inicio">Sara Zacarías<span>Bróker inmobiliaria · Asesora de inversiones</span></a>
+<nav><a href="#sara">Sobre mí</a><a href="#servicios">Servicios</a><a href="#consulta">Contacto <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main>
+<section class="wrap hero">
+<div><div class="byline">Sara Zacarías · Bróker inmobiliaria y asesora de inversiones</div>
+<h1>Asesoría inmobiliaria para invertir en República Dominicana</h1>
+<p>Le ayudo a elegir una propiedad que se ajuste a sus planes y a su presupuesto.</p>
+<div class="experience">Más de 11 años en el mercado inmobiliario dominicano</div>
+<div class="actions"><a class="btn" href="#consulta">Solicitar una consulta <span aria-hidden="true">→</span></a><a class="alt" href="#servicios">Ver servicios</a></div></div>
+<div class="art"><img id="portrait" src="sara.webp" alt="Retrato de Sara Zacarías"></div>
+</section>
+<section id="sara"><div class="wrap split">
+<div><div class="tag">Sobre mí</div><h2>Sara Zacarías</h2></div>
+<div><p>Llevo más de 11 años en el mercado inmobiliario dominicano. Acompaño a inversionistas locales, extranjeros y de la diáspora. He atendido a clientes en Estados Unidos, Canadá y Europa.</p>
+<p>También he formado a asesores y líderes del sector inmobiliario. Actualmente estudio Ingeniería Civil en INTEC.</p></div></div>
+<ol class="wrap pasos" aria-label="Cómo trabajo">
+<li><h3>Entendemos qué busca</h3>Hablamos del uso que dará a la propiedad, sus plazos y su presupuesto.</li>
+<li><h3>Comparamos opciones</h3>Revisamos juntos la ubicación, los costos y las condiciones de cada propuesta.</li>
+<li><h3>Le acompaño al cierre y la posventa</h3>Coordinamos la firma, la entrega de llaves y el seguimiento posterior.</li>
+</ol></section>
+<section id="servicios" class="wrap split"><div><div class="tag">Servicios</div><h2>Cómo puedo ayudarle</h2></div>
+<ol>
+<li><h3>Proyectos en plano y propiedades turísticas</h3>Si busca invertir en Las Terrenas, Samaná o Punta Cana, le ayudo a comparar ubicaciones, planes de pago y fechas de entrega.</li>
+<li><h3>Compra y venta residencial</h3>Si quiere comprar o vender su vivienda en Santo Domingo, le acompaño desde la evaluación del inmueble hasta la negociación y el cierre.</li>
+<li><h3>Inversión desde el extranjero</h3>Si es inversionista extranjero o dominicano residente en el exterior, le oriento sobre la documentación y coordino con usted cada paso de la compra a distancia.</li>
+<li><h3>Formación y mentoría</h3>Si trabaja en asesoría inmobiliaria, le ayudo a mejorar sus entrevistas con clientes, la presentación de propuestas y el seguimiento posventa.</li>
+</ol></section>
+<section class="wrap" id="zonas" aria-labelledby="explorar">
+<div class="tag">Zonas de especialización</div>
+<h2 id="explorar">¿Dónde le interesa explorar?</h2>
+<div class="explorador">
+<div class="opciones" role="group" aria-labelledby="explorar"></div>
+<div class="panel" id="detalle">
+<div aria-live="polite" aria-atomic="true"><div class="indice"></div><h3></h3><p></p></div>
+<a href="#consulta" class="btn"></a>
+</div></div></section>
+<section hidden id="proyectos" class="wrap"><h2>Proyectos destacados</h2></section>
+<section id="consulta"><div class="wrap split"><div><div class="tag">Contacto</div><h2>Solicitar una consulta</h2><p>Complete los campos obligatorios para preparar su mensaje.</p></div>
+<form novalidate autocomplete="off">
+<label class="wide">¿Qué busca?<select name="objetivo" required><option value="">Seleccione una opción</option><option>Invertir</option><option>Vivir</option><option>Vacacionar</option><option>Vender</option><option>Formación</option></select></label>
+<div class="wide selection" hidden><span id="elegida" role="status"></span><a href="#zona">Cambiar</a></div>
+<label>Zona de interés (opcional)<input id="zona" name="zona" list="lugares"><datalist id="lugares"></datalist></label>
+<label>Presupuesto (opcional)<select name="presupuesto"><option value="">Sin especificar</option><option>Menos de USD 200k</option><option>USD 200k a menos de 350k</option><option>USD 350k a 500k</option><option>Más de USD 500k</option></select></label>
+<label class="wide">Breve descripción<textarea name="descripcion" rows="4" maxlength="750" required></textarea></label>
+<h3 class="wide">Datos de contacto</h3>
+<label>Nombre completo<input required autocomplete="off" name="nombre"></label>
+<label>WhatsApp con código de país<input required type="tel" name="telefono"></label>
+<label>Correo electrónico<input required type="email" name="correo"></label>
+<label>País de residencia<input required name="pais"></label>
+<div class="wide">Podrá revisar su mensaje antes de enviarlo. En WhatsApp, toque «Enviar» para compartir su consulta. Abrir el chat no confirma el envío ni agenda una cita.</div>
+<button disabled class="btn wide">Continuar a WhatsApp <span aria-hidden="true">↗</span></button><strong class="wide" role="status"></strong>
+</form></div></section>
+</main><footer><div class="wrap row"></div></footer></body></html>
+

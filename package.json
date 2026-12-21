@@ -1,0 +1,11 @@
+{
+  "name": "sara-zacarias",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs && node touch.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
