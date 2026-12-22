@@ -1,2 +1,1 @@
-﻿window.config={whatsapp:'',correo:'',instagram:'',linkedin:'',proyectos:[],retrato:'sara.webp'}
-
+﻿window.config={whatsapp:'18492065831',correo:'',instagram:'',linkedin:'',proyectos:[],retrato:'sara.webp'}

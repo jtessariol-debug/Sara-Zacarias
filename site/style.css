@@ -79,7 +79,7 @@ h1{text-wrap:balance}
 @media(max-width:850px){.hero{padding-bottom:32px}.art{width:min(94%,340px,44svh)}}
 
 
-.pasos{display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:60px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:28px}
 .pasos li{color:#faf8f4;padding:48px 9% 0 0;border-color:#b08d47}
 .pasos li:before{top:-22px;background:var(--blue);padding-right:18px;color:#fff}
 .pasos h3{color:white;font-size:28px}
@@ -138,7 +138,8 @@ form [aria-invalid=true]{border-color:#85204a}
 form :is(input,select,textarea){scroll-margin:80px}
 small:empty,strong:empty{display:none}
 @media(min-width:851px){
- #servicios{grid-template-columns:28% 67%;gap:5%}
+ #servicios{grid-template-columns:28% 67%;gap:0 5%}
+ .service-link{grid-column:2;margin-left:55px}
  #servicios>div{position:sticky;top:44px}
 }
 @media(max-width:850px){
@@ -158,10 +159,10 @@ small:empty,strong:empty{display:none}
 .firma span{font-size:11px}
 .hero p,#sara p,#consulta p{line-height:1.7;text-wrap:pretty}
 .hero h1{margin-top:0}
-.about-link,.zone-link{display:inline-block;text-decoration:underline;text-underline-offset:6px;padding:10px 0;font-weight:500}
+.about-link,.service-link{display:inline-block;text-decoration:underline;text-underline-offset:6px;padding:10px 0;font-weight:500}
 .about-link:focus-visible{outline-color:white}
-.zone-link{color:var(--blue)}
-#proceso{background:var(--blue);padding:68px 0 20px}
+.service-link{color:var(--blue);justify-self:start}
+#proceso{background:var(--blue);padding:68px 0 54px}
 #proceso h2{color:white;margin-bottom:64px;text-wrap:balance}
 #zonas h2,#consulta h2{margin:0 0 22px;text-wrap:balance}
 #zonas>p{max-width:60ch}
@@ -172,7 +173,7 @@ small:empty,strong:empty{display:none}
 .fichas img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 0 0 / 40% 40% 0 0;margin-bottom:22px}
 footer .row{text-align:center}
 @media(max-width:850px){
- #proceso{padding:44px 0 0}
+ #proceso{padding:44px 0 32px}
  #proceso h2{margin-bottom:34px}
  #zonas>p{margin-bottom:6px}
  .explorador{margin-top:20px}
@@ -182,4 +183,26 @@ footer .row{text-align:center}
 @media(max-width:570px){
  .hero h1{font-size:clamp(36px,10vw,46px)}
  .hero p{line-height:1.55}
+}
+.hero p{max-width:50ch;text-wrap:pretty}
+.hero .experience{display:flex;align-items:center;gap:14px;max-width:44ch}
+.hero .experience:before{content:"";width:32px;flex:none;border-top:1px solid var(--gold)}
+.actions .btn{text-align:center;line-height:1.3;padding-block:12px}
+#proceso .about-link{color:white}
+#servicios h3,.pasos h3{line-height:1.1}
+#consulta label{line-height:1.45}
+#consulta input,#consulta select{min-height:48px}
+@media(max-width:850px){
+ .hero .experience{display:block;margin-inline:auto}
+ .hero .experience:before{display:none}
+ .hero p{margin-inline:auto}
+ .service-link{margin-left:38px}
+ #servicios li:last-child{padding-bottom:0}
+}
+@media(max-width:570px){
+ .hero .actions .btn{font-size:15px;padding-inline:8px}
+ .hero p{line-height:1.6}
+ .hero .experience{font-size:14px}
+ .pasos li{line-height:1.6}
+ .art{margin-top:0}
 }

@@ -35,7 +35,6 @@ for(const p of proyectos){
  card.append(img,title)
  link(card,'Quiero conocer los detalles',p.enlace).className='btn'
  section.querySelector('.fichas').append(card)
- document.querySelector('.actions .alt').href='#proyectos'
  section.hidden=false
 }
 
@@ -70,8 +69,8 @@ form.addEventListener('input',e=>{
  if(e.target.getAttribute('aria-invalid')==='true')validate(e.target)
 })
 function chatUrl(number){
- const labels={nombre:'Nombre',telefono:'WhatsApp',correo:'Correo',objetivo:'Objetivo',zona:'Zona',presupuesto:'Presupuesto',descripcion:'Descripción'}
- const lines=['Hola, Sara. Quisiera solicitar una consulta.','']
+ const labels={nombre:'Nombre',telefono:'WhatsApp',correo:'Correo',objetivo:'Objetivo',zona:'Zona',presupuesto:'Presupuesto',descripcion:'Mis planes'}
+ const lines=['Hola, Sara. Me gustaría solicitar una asesoría personalizada.','']
  Object.entries(labels).forEach(([name,label])=>{
   const field=form.elements[name]
   if(!field.disabled&&field.value.trim())lines.push(label+': '+field.value.trim())

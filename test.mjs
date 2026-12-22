@@ -1,79 +1,83 @@
-﻿import {chromium} from 'playwright-core'
+﻿import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({channel:'chrome'})
-try{
-const p=await browser.newPage({deviceScaleFactor:.55})
-p.setDefaultTimeout(3000)
-p.on('pageerror',console.error)
-for(const width of [360,390,768,1024,1440]){
- await p.setViewportSize({width,height:900})
- await p.goto('http://127.0.0.1:4173/')
- await p.evaluate(()=>document.fonts.ready)
- assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.images[0].naturalWidth>0))
- await p.screenshot({path:width+'.png'})
- await p.keyboard.press('Tab')
- assert(await p.evaluate(()=>document.activeElement.matches('.firma')&&getComputedStyle(document.activeElement).outlineStyle==='solid'))
- await p.click('.alt')
- assert(p.url().endsWith('#servicios'))
- await p.click('.actions a')
- assert(p.url().endsWith('#consulta'))
- await p.keyboard.press('Tab')
- assert(await p.evaluate(()=>document.activeElement.name==='objetivo'))
- await p.click('form button')
- assert.equal(await p.locator('[aria-invalid=true]').count(),6)
- for(const [name,value] of Object.entries({nombre:'Prueba Ñ',telefono:'123',correo:'mal',pais:'Canadá',zona:'Samaná',descripcion:'Línea 1 & +\nLínea 2'}))await p.fill('[name='+name+']',value)
- await p.selectOption('select:first-of-type >> nth=0','Formación')
- assert(!await p.isVisible('[name=zona]')&&!await p.isVisible('[name=presupuesto]'))
- await p.click('form button')
- assert.equal(await p.locator('[aria-invalid=true]').count(),2)
- await p.fill('[name=telefono]','+1 202 555 0100')
- await p.fill('[name=correo]','test@example.org')
- await p.click('form button')
- assert.match(await p.innerText('strong'),/vista previa/)
- assert(p.url().endsWith('#consulta'))
- const message=()=>p.evaluate(()=>new URL(chatUrl('')).searchParams.get('text'))
- assert(!(await message()).includes('Samaná'))
- await p.selectOption('[name=objetivo]','Invertir')
- assert((await message()).includes('Samaná')&&(await message()).includes('Línea 1 & +\nLínea 2'))
- await p.emulateMedia({reducedMotion:width===360?'reduce':'no-preference'})
- await p.evaluate(()=>{window.animations=0;document.addEventListener('submit',()=>window.submitted=true);const original=Element.prototype.animate;Element.prototype.animate=function(...args){window.animations++;return original.apply(this,args)}})
- const before=()=>p.evaluate(()=>[...document.forms[0].elements].filter(el=>el.name!=='zona').map(el=>el.value))
- const values=await before()
- await p.locator('.opciones button').first().focus()
- await p.keyboard.press('End')
- assert.equal(await p.innerText('#detalle h3'),'Santo Domingo')
- assert.equal(await p.inputValue('[name=zona]'),'Samaná')
- assert.equal(await p.evaluate(()=>window.animations),width===360?0:1)
- await p.keyboard.press('ArrowLeft')
- await p.keyboard.press('Enter')
- assert.equal(await p.innerText('#detalle h3'),'Punta Cana')
- await p.locator('#zonas').screenshot({path:'zonas-'+width+'.png'})
- for(const name of ['Punta Cana','Las Terrenas','Santo Domingo','Samaná']){
-  await p.getByRole('button',{name,exact:true}).click()
-  await p.click('#detalle a')
-  assert.equal(await p.inputValue('[name=zona]'),name)
-  assert.equal(await p.innerText('#elegida'),'Zona elegida: '+name)
-  if(name==='Santo Domingo'){
-   await p.locator('#consulta').screenshot({path:'consulta-'+width+'.png'})
-   await p.locator('.selection a').focus()
-   await p.keyboard.press('Enter')
-   assert(await p.evaluate(()=>document.activeElement.id==='zona'&&getComputedStyle(document.activeElement).outlineStyle==='solid'))
-   await p.keyboard.type('Punta Cana')
-   assert.deepEqual(await before(),values)
-   assert((await message()).includes('Zona: Punta Cana'))
+
+const browser = await chromium.launch({channel:'chrome'})
+const origin = 'http://127.0.0.1:4173'
+const mobile = process.argv.includes('--touch')
+try {
+ for (const width of mobile ? [360,390] : [768,1024,1440]) {
+  const page = await browser.newPage({
+   viewport:{width,height:860}, deviceScaleFactor:.55,
+   hasTouch:mobile, isMobile:mobile, reducedMotion:mobile?'reduce':'no-preference',
+   serviceWorkers:'block'
+  })
+  page.setDefaultTimeout(4000)
+  const external = []
+  await page.route('**/*',route=>{
+   const url = new URL(route.request().url())
+   if(url.origin===origin) return route.continue()
+   external.push(url)
+   return route.abort()
+  })
+  const press = locator => mobile ? locator.tap() : locator.click()
+  await page.goto(origin)
+  await page.evaluate(()=>document.fonts.ready)
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.images[0].naturalWidth>0))
+  await page.screenshot({path:'local'+width+'.png'})
+  await page.keyboard.press('Tab')
+  assert(await page.evaluate(()=>document.activeElement.matches('.firma:focus-visible')))
+  for (const link of await page.locator('a[href^="#"]:not([href="#zona"]):visible').all()){
+   const target = await link.getAttribute('href')
+   await press(link)
+   assert.equal(new URL(page.url()).hash,target)
+   assert(await page.locator(target).isVisible())
   }
-  assert.deepEqual(await before(),values)
-  assert((await message()).includes('Zona: '+(name==='Santo Domingo'?'Punta Cana':name)))
-  assert(await p.evaluate(()=>!window.submitted&&document.documentElement.scrollWidth<=innerWidth))
+  await press(page.locator('form button'))
+  assert.equal(await page.locator('[aria-invalid=true]').count(),5)
+  const plans='Busco una vivienda en la costa.\n¿Plazos & condiciones?'
+  for(const [name,value] of Object.entries({nombre:'Prueba',telefono:'123',correo:'mal',descripcion:plans})){
+   await page.fill('[name='+name+']',value)
+  }
+  await page.selectOption('[name=objetivo]','Comprar')
+  await page.selectOption('[name=presupuesto]',{index:2})
+  await page.selectOption('[name=objetivo]','Vender')
+  assert(!await page.isVisible('[name=presupuesto]'))
+  assert(!await page.evaluate(()=>decodeURIComponent(chatUrl('')).includes('Presupuesto:')))
+  await page.selectOption('[name=objetivo]','Invertir')
+  await press(page.locator('form button'))
+  assert.equal(await page.locator('[aria-invalid=true]').count(),2)
+  await page.fill('[name=telefono]','+1 202 555 0100')
+  await page.fill('[name=correo]','test@example.org')
+  const data = ()=>page.evaluate(()=>Array.from(new FormData(document.forms[0])).filter(([k])=>k!=='zona'))
+  const original = await data()
+  await page.locator('.opciones button').first().focus()
+  await page.keyboard.press('End')
+  assert.equal(await page.innerText('#detalle h3'),'Santo Domingo')
+  for(const name of ['Las Terrenas','Samaná','Santo Domingo','Punta Cana']){
+   await press(page.getByRole('button',{name,exact:true}))
+   assert.equal(await page.innerText('#detalle h3'),name)
+   await press(page.locator('#detalle a'))
+   assert.equal(await page.inputValue('#zona'),name)
+   assert.deepEqual(await data(),original)
+  }
+  await press(page.locator('.selection a'))
+  assert(await page.evaluate(()=>document.activeElement.id==='zona'))
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.locator('#consulta').screenshot({path:'form'+width+'.png'})
+  assert.equal(external.length,0)
+  const intercepted=page.waitForEvent('requestfailed',r=>r.url().startsWith('https://wa.me/'))
+  await press(page.locator('form button'))
+  await intercepted
+  assert.equal(external.length,1)
+  const [url]=external
+  assert.equal(url.origin+url.pathname,'https://wa.me/18492065831')
+  const message=url.searchParams.get('text')
+  for(const [,value] of original) assert(message.includes(value))
+  assert(message.includes('Zona: Punta Cana'))
+  assert(!message.includes('Samaná'))
+  console.log(width,'OK, WhatsApp interceptado')
+  await page.close()
  }
- await p.selectOption('[name=objetivo]','Formación')
- await p.click('.opciones button:first-child')
- await p.click('#detalle a')
- assert(!(await message()).includes('Zona:'))
- await p.selectOption('[name=objetivo]','Invertir')
- assert.equal(await p.inputValue('[name=zona]'),'Las Terrenas')
- console.log(width,'OK')
+} finally {
+ await browser.close()
 }
-}finally{await browser.close()}
-
-
